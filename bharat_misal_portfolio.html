@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Misal — Strategy & Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #c8402a;
+    --gold: #d4a843;
+    --mid: #2a2a2a;
+    --grey: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--white);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.1s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    mix-blend-mode: difference;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 60px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 9vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-name span {
+    display: block;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--gold);
+    margin-top: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-desc {
+    max-width: 420px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.65);
+    margin-top: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s forwards;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    padding: 14px 36px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: #a83420; transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid rgba(245,240,232,0.3);
+    color: var(--white);
+    padding: 14px 36px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-right-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--mid);
+    clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+
+  .hero-stats {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 60px;
+    opacity: 0;
+    animation: fadeIn 1s 1.3s forwards;
+  }
+
+  .stat-item {
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 54px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-top: 6px;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    animation: extendLine 1s 1.5s forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @keyframes extendLine { to { transform: scaleX(1); } }
+
+  .scroll-text {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+  }
+
+  /* SECTION BASE */
+  section {
+    padding: 120px 60px;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 60px;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--cream);
+    color: var(--black);
+  }
+
+  .about .section-label { color: var(--accent); }
+  .about .section-title { color: var(--black); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  .about-highlight {
+    background: var(--black);
+    color: var(--cream);
+    padding: 40px;
+    margin-top: 10px;
+  }
+
+  .about-highlight p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--cream) !important;
+  }
+
+  .about-highlight span { color: var(--gold); }
+
+  .about-details {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 10px;
+  }
+
+  .detail-row {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding-bottom: 20px;
+  }
+
+  .detail-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 6px;
+  }
+
+  .detail-value {
+    font-size: 15px;
+    color: var(--black);
+    font-weight: 500;
+  }
+
+  /* EXPERIENCE */
+  .experience { background: var(--black); }
+
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr 180px;
+    gap: 40px;
+    padding: 50px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .exp-item:hover { background: rgba(200,64,42,0.04); }
+  .exp-item:hover .exp-num { color: var(--accent); }
+
+  .exp-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: rgba(245,240,232,0.2);
+    padding-top: 4px;
+    transition: color 0.3s;
+  }
+
+  .exp-content {}
+
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .exp-company {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.6);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .exp-meta {
+    text-align: right;
+    padding-top: 4px;
+  }
+
+  .exp-date {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.35);
+    line-height: 1.8;
+  }
+
+  .exp-tag {
+    display: inline-block;
+    background: rgba(200,64,42,0.15);
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    margin-top: 12px;
+  }
+
+  /* PROJECTS */
+  .projects {
+    background: var(--mid);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .project-card {
+    background: rgba(245,240,232,0.03);
+    padding: 50px 44px;
+    border: 1px solid rgba(245,240,232,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+
+  .project-card:hover::before { width: 100%; }
+  .project-card:hover { background: rgba(200,64,42,0.05); }
+
+  .project-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(245,240,232,0.05);
+    position: absolute;
+    top: 20px; right: 24px;
+    line-height: 1;
+  }
+
+  .project-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.55);
+  }
+
+  .project-impact {
+    margin-top: 24px;
+    display: flex;
+    gap: 24px;
+  }
+
+  .impact-stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .impact-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--gold);
+  }
+
+  .impact-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.35);
+  }
+
+  /* SKILLS */
+  .skills { background: var(--black); }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+  }
+
+  .skill-category {
+    margin-bottom: 50px;
+  }
+
+  .skill-cat-title {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(200,64,42,0.3);
+  }
+
+  .skill-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .skill-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .skill-name {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: rgba(245,240,232,0.75);
+    letter-spacing: 0.5px;
+  }
+
+  .skill-pct { color: var(--gold); }
+
+  .skill-track {
+    height: 2px;
+    background: rgba(245,240,232,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .skill-fill.animated { transform: scaleX(1); }
+
+  .certs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .cert-item {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.06);
+    font-size: 14px;
+    color: rgba(245,240,232,0.65);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cert-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* EDUCATION */
+  .education { background: var(--cream); color: var(--black); }
+  .education .section-label { color: var(--accent); }
+  .education .section-title { color: var(--black); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .edu-card {
+    background: var(--black);
+    color: var(--white);
+    padding: 50px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .edu-school {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .edu-detail {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.55);
+  }
+
+  .edu-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(245,240,232,0.06);
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .edu-modules {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(245,240,232,0.1);
+  }
+
+  .modules-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 12px;
+  }
+
+  .module-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .module-tag {
+    background: rgba(200,64,42,0.15);
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 5px 10px;
+    text-transform: uppercase;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--accent);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: 'CONTACT';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.05);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 100px);
+    color: var(--white);
+    line-height: 0.95;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .contact-link {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 20px;
+    text-decoration: none;
+  }
+
+  .contact-link-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 6px;
+  }
+
+  .contact-link-value {
+    font-size: 16px;
+    color: var(--white);
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+
+  .contact-link:hover .contact-link-value { opacity: 0.7; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(245,240,232,0.06);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(245,240,232,0.25);
+    text-transform: uppercase;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 24px 60px; }
+    .hero-right { display: none; }
+    .about-grid, .skills-layout, .edu-grid, .projects-grid, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .exp-item { grid-template-columns: 1fr; gap: 10px; }
+    .exp-meta { text-align: left; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">BM</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0;">
+  <div class="hero-left">
+    <p class="hero-tag">MSc Management · University of Leeds</p>
+    <h1 class="hero-name">
+      Bharat<span>Misal</span>
+    </h1>
+    <p class="hero-title">Strategy & Consulting Analyst</p>
+    <p class="hero-desc">
+      Operations analyst with hands-on experience improving profitability across infrastructure and fuel retail. 
+      Passionate about strategy, structured problem-solving, and data-driven decision making.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll to explore</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">10%</div>
+        <div class="stat-label">Cost Reduction Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2.5K</div>
+        <div class="stat-label">Litres/Day Sales Uplift</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₹50L</div>
+        <div class="stat-label">Project Value Managed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Industries Worked In</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label reveal">01 — About</div>
+  <h2 class="section-title reveal">Who<br>I Am.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="reveal">
+        I'm an MSc Management student at the University of Leeds with a background in operations and business analysis. 
+        I've worked across construction, fuel retail, and logistics — industries that demand sharp thinking and fast execution.
+      </p>
+      <div class="about-highlight reveal">
+        <p>
+          I don't just analyse problems — I <span>build systems that fix them.</span> From scheduling overhauls to route-based distribution models, my work creates measurable commercial impact.
+        </p>
+      </div>
+    </div>
+    <div class="about-details reveal">
+      <div class="detail-row">
+        <span class="detail-label">Location</span>
+        <span class="detail-value">Leeds, United Kingdom</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Currently</span>
+        <span class="detail-value">MSc Management, University of Leeds</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Seeking</span>
+        <span class="detail-value">Entry-Level Analyst / Consulting Roles</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Focus Areas</span>
+        <span class="detail-value">Strategy · Operations · Growth Consulting</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Languages</span>
+        <span class="detail-value">English (Fluent) · Hindi · Marathi</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Email</span>
+        <span class="detail-value">thebharatmisal@gmail.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label reveal">02 — Experience</div>
+  <h2 class="section-title reveal">Work<br>History.</h2>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-num">01</div>
+      <div class="exp-content">
+        <div class="exp-role">Operations Analyst <em style="font-style:italic;color:rgba(245,240,232,0.4);font-size:18px;">— Project Lead</em></div>
+        <div class="exp-company">Kalyani Construction · India</div>
+        <ul class="exp-bullets">
+          <li>Analysed project resource usage and workforce deployment on rural road construction project worth ~₹50 lakh</li>
+          <li>Introduced shift-based scheduling and resource allocation plan that reduced project costs by 10%</li>
+          <li>Coordinated with site engineers, suppliers and labour teams (10+ members) to maintain timelines and material flow</li>
+          <li>Monitored daily expenses and productivity metrics to improve operational efficiency</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-date">Apr 2024<br>—<br>Sep 2024</div>
+        <div class="exp-tag">Infrastructure</div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-num">02</div>
+      <div class="exp-content">
+        <div class="exp-role">Business Operations Analyst</div>
+        <div class="exp-company">Sai Sanket Petroleum · India</div>
+        <ul class="exp-bullets">
+          <li>Managed fuel inventory planning, vendor coordination and daily sales tracking in high-volume retail fuel station</li>
+          <li>Analysed sales, margins and customer demand patterns to support pricing and operational decisions</li>
+          <li>Monitored cash flow, stock levels and supplier schedules to ensure uninterrupted operations</li>
+          <li>Identified operational inefficiencies and supported cost-control and margin improvement initiatives</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-date">Oct 2024<br>—<br>Apr 2025</div>
+        <div class="exp-tag">Fuel Retail</div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-num">03</div>
+      <div class="exp-content">
+        <div class="exp-role">Event Staff</div>
+        <div class="exp-company">ARC Hospitality · Leeds, UK</div>
+        <ul class="exp-bullets">
+          <li>Served at large-scale events and busy venues across Leeds</li>
+          <li>Worked in fast-paced, high-volume environments maintaining service and hygiene standards</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-date">Dec 2025<br>—<br>Jan 2026</div>
+        <div class="exp-tag">UK · Hospitality</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-label reveal">03 — Projects</div>
+  <h2 class="section-title reveal">Key<br>Projects.</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-number">01</div>
+      <div class="project-label">Strategy · Distribution</div>
+      <div class="project-title">Market Expansion & Route-Based Fuel Distribution Strategy</div>
+      <div class="project-desc">
+        Developed and rolled out a route-based mobile fuel delivery model targeting high-volume B2B clients. 
+        Coordinated with 2 multi-speciality hospitals and construction contractors. Built a WhatsApp-based demand 
+        aggregation system to schedule weekly orders and optimise delivery routes.
+      </div>
+      <div class="project-impact">
+        <div class="impact-stat">
+          <div class="impact-num">+2,500L</div>
+          <div class="impact-label">Daily sales uplift</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-num">2</div>
+          <div class="impact-label">Hospital clients onboarded</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-number">02</div>
+      <div class="project-label">Operations · Cost Reduction</div>
+      <div class="project-title">Workforce Scheduling & Resource Optimisation — Kalyani Construction</div>
+      <div class="project-desc">
+        Redesigned shift scheduling and resource allocation for a rural road construction project. 
+        Introduced structured daily expense monitoring and productivity tracking across a 10+ member team, 
+        delivering measurable savings.
+      </div>
+      <div class="project-impact">
+        <div class="impact-stat">
+          <div class="impact-num">10%</div>
+          <div class="impact-label">Cost reduction</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-num">₹50L</div>
+          <div class="impact-label">Project value</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-number">03</div>
+      <div class="project-label">GTM · Academic</div>
+      <div class="project-title">Business & Go-To-Market Project — Biofertilizer Unit</div>
+      <div class="project-desc">
+        Led a 16-member team to set up small-scale biofertilizer production and local sales at the College of Agriculture. 
+        Conducted customer feedback analysis, drove pricing decisions, and generated ₹10,000 in revenue — validating real local demand.
+      </div>
+      <div class="project-impact">
+        <div class="impact-stat">
+          <div class="impact-num">₹10K</div>
+          <div class="impact-label">Revenue generated</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-num">16</div>
+          <div class="impact-label">Team members led</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-number">04</div>
+      <div class="project-label">Consulting · Extracurricular</div>
+      <div class="project-title">Leeds University Consulting Society — Case Practice & Industry Networking</div>
+      <div class="project-desc">
+        Active member of the Leeds University Consulting Society, participating in structured case workshops, 
+        consulting skill-building sessions, and networking with industry professionals to sharpen problem-solving 
+        and client communication abilities.
+      </div>
+      <div class="project-impact">
+        <div class="impact-stat">
+          <div class="impact-num">2025</div>
+          <div class="impact-label">Ongoing · Leeds</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-label reveal">04 — Skills & Certifications</div>
+  <h2 class="section-title reveal">What I<br>Bring.</h2>
+  <div class="skills-layout">
+    <div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">Analytical & Technical</div>
+        <div class="skill-bar-wrap">
+          <div class="skill-row">
+            <div class="skill-name"><span>Excel (Advanced — Pivots, Formulas)</span><span class="skill-pct">90%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-name"><span>PowerPoint (Presentations)</span><span class="skill-pct">88%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-name"><span>Financial & Business Analysis</span><span class="skill-pct">80%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-name"><span>Power BI (Learning)</span><span class="skill-pct">40%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:40%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">Business & Consulting</div>
+        <div class="skill-bar-wrap">
+          <div class="skill-row">
+            <div class="skill-name"><span>Operations Analysis</span><span class="skill-pct">92%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-name"><span>Market Research</span><span class="skill-pct">85%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-name"><span>Cost Optimisation</span><span class="skill-pct">85%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-name"><span>Process Improvement</span><span class="skill-pct">82%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width:82%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">Certifications</div>
+        <div class="certs-list">
+          <div class="cert-item"><div class="cert-dot"></div>Pre-MBA Statistics — IIM Ahmedabad</div>
+          <div class="cert-item"><div class="cert-dot"></div>Google Project Management Certificate</div>
+          <div class="cert-item"><div class="cert-dot"></div>Emory Consulting Course</div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal" style="margin-top: 40px;">
+        <div class="skill-cat-title">Volunteering</div>
+        <div class="certs-list">
+          <div class="cert-item"><div class="cert-dot"></div>Robin Hood Army — Food Distribution (Aug 2024 – Present)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="section-label reveal">05 — Education</div>
+  <h2 class="section-title reveal">Academic<br>Background.</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-degree">MSc Management</div>
+      <div class="edu-school">University of Leeds · United Kingdom</div>
+      <div class="edu-detail">Sep 2025 – Sep 2026 (Expected)</div>
+      <div class="edu-modules">
+        <div class="modules-label">Key Modules</div>
+        <div class="module-tags">
+          <span class="module-tag">Strategy</span>
+          <span class="module-tag">Operations & Supply Chain</span>
+          <span class="module-tag">Digital Transformation</span>
+          <span class="module-tag">Behaviour in Organisations</span>
+        </div>
+      </div>
+      <div class="edu-year">2026</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-degree">BSc Agriculture Sciences</div>
+      <div class="edu-school">College of Agriculture · Maharashtra, India</div>
+      <div class="edu-detail">May 2020 – Apr 2024<br>CGPA: 7.8 / 10</div>
+      <div class="edu-modules">
+        <div class="modules-label">Highlight</div>
+        <div class="module-tags">
+          <span class="module-tag">GTM Project Lead</span>
+          <span class="module-tag">Team of 16</span>
+          <span class="module-tag">₹10K Revenue</span>
+        </div>
+      </div>
+      <div class="edu-year">2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" style="padding:100px 60px;">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-title reveal">Let's<br>Work<br>Together.</div>
+    </div>
+    <div class="contact-links reveal">
+      <a class="contact-link" href="mailto:thebharatmisal@gmail.com">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">thebharatmisal@gmail.com</span>
+      </a>
+      <a class="contact-link" href="tel:+447553994229">
+        <span class="contact-link-label">Phone</span>
+        <span class="contact-link-value">+44 7553 994 229</span>
+      </a>
+      <a class="contact-link" href="https://linkedin.com/in/bharatmisal" target="_blank">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">linkedin.com/in/bharatmisal</span>
+      </a>
+      <a class="contact-link" href="#">
+        <span class="contact-link-label">Location</span>
+        <span class="contact-link-value">Leeds, United Kingdom</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Bharat Misal</div>
+  <div class="footer-copy">© 2025 — Strategy & Consulting Portfolio</div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Skill bar animation
+  const skillFills = document.querySelectorAll('.skill-fill');
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animated');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  skillFills.forEach(el => skillObserver.observe(el));
+</script>
+</body>
+</html>
